@@ -1,22 +1,31 @@
 from modelos.tarea import Tarea
 
+
 class TareaServicio:
     def __init__(self):
         self.tareas = []
-        self.contador_id = 1
+        self.siguiente_id = 1
 
     def agregar_tarea(self, descripcion):
-        tarea = Tarea(self.contador_id, descripcion)
-        self.tareas.append(tarea)
-        self.contador_id += 1
+        descripcion = descripcion.strip()
+        if descripcion:
+            nueva_tarea = Tarea(self.siguiente_id, descripcion)
+            self.tareas.append(nueva_tarea)
+            self.siguiente_id += 1
+            return True
+        return False
 
-    def eliminar_tarea(self, indice):
-        if 0 <= indice < len(self.tareas):
-            self.tareas.pop(indice)
+    def listar_tareas(self):
+        return self.tareas
 
     def completar_tarea(self, indice):
         if 0 <= indice < len(self.tareas):
             self.tareas[indice].marcar_completada()
+            return True
+        return False
 
-    def listar_tareas(self):
-        return self.tareas
+    def eliminar_tarea(self, indice):
+        if 0 <= indice < len(self.tareas):
+            del self.tareas[indice]
+            return True
+        return False
